@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { useStoreProducts, useStoreProduct, useFavorites, validProductId, useStoreCategories } from '../hooks/useApi';
 import ProductDetails from '../components/store/ProductDetails';
 import { LegalPage, StoreFooter } from '../components/store/LegalPages';
+import ContactPage from '../components/store/ContactPage';
 import { buildCatalog, productImage, filterCatalog, catalogSort, DEFAULT_CATALOG_SORT } from '../services/catalog';
 import type { StoreProduct } from '../types';
 import ProductCard from '../components/store/ProductCard';
@@ -69,7 +70,8 @@ function Storefront({ cartKey }: { cartKey: string }) {
     });
   };
   const favoriteDisabled = !!session && (favorites.isLoading || favorites.isError || favorites.change.isPending);
-  const informationalPage = location.pathname === '/nosotros' || location.pathname.startsWith('/politicas/');
+  const contactPage = location.pathname === '/contactanos';
+  const informationalPage = contactPage || location.pathname === '/nosotros' || location.pathname.startsWith('/politicas/');
   const catalogPage = !informationalPage && !productId;
   const clearRefinements = () => setSearchParams(current => {
     const next = new URLSearchParams(current); next.delete('category'); next.delete('categoryId'); next.delete('sort'); return next;
@@ -125,7 +127,7 @@ function Storefront({ cartKey }: { cartKey: string }) {
         <button className="favorites-header" onClick={() => session ? navigate('/favoritos') : requestLogin()} aria-label={`Favoritos${session ? `: ${favorites.data?.length ?? 0} productos` : ', inicia sesión'}`} title="Favoritos"><Heart/>{session && <b>{favorites.data?.length ?? 0}</b>}</button>
         <button onClick={event => openCart(event.currentTarget)} aria-label={`Carrito con ${count} productos`}><ShoppingBag/><b>{count}</b></button>
     </StoreHeader>
-    {informationalPage ? <LegalPage/> : productId ? <ProductDetails key={productId} backTo={location.state?.catalogBackTo ?? '/#catalogo'} product={purchaseProduct} variants={detail.data?.variants} onSelectVariant={id => setSelectedVariant({routeId: productId, id})} loading={detail.isLoading} error={detail.error} validId={validProductId(productId)} favorite={favoriteIds.has(purchaseProduct?.id ?? Number(productId))} favoriteDisabled={favoriteDisabled} onFavorite={() => toggleFavorite(purchaseProduct?.id ?? Number(productId))} cartQuantity={purchaseProduct ? Math.min(cart.find(item => item.productId === purchaseProduct.id)?.quantity ?? 0, purchaseProduct.stock) : 0} onRetry={() => detail.refetch()} onOpenCart={openCart} onAdd={quantity => {
+    {contactPage ? <ContactPage/> : informationalPage ? <LegalPage/> : productId ? <ProductDetails key={productId} backTo={location.state?.catalogBackTo ?? '/#catalogo'} product={purchaseProduct} variants={detail.data?.variants} onSelectVariant={id => setSelectedVariant({routeId: productId, id})} loading={detail.isLoading} error={detail.error} validId={validProductId(productId)} favorite={favoriteIds.has(purchaseProduct?.id ?? Number(productId))} favoriteDisabled={favoriteDisabled} onFavorite={() => toggleFavorite(purchaseProduct?.id ?? Number(productId))} cartQuantity={purchaseProduct ? Math.min(cart.find(item => item.productId === purchaseProduct.id)?.quantity ?? 0, purchaseProduct.stock) : 0} onRetry={() => detail.refetch()} onOpenCart={openCart} onAdd={quantity => {
       if (!purchaseProduct || detail.isError) return;
       const product = purchaseProduct;
       setCart(current => changeQuantity(current, product, (current.find(item => item.productId === product.id)?.quantity ?? 0) + quantity));

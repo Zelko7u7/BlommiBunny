@@ -39,6 +39,6 @@ export default function StoreHeader({ headerRef, transparent, query, onQueryChan
     <StoreSearch query={query} onChange={onQueryChange} onSearch={value => { setMenuOpen(false); onSearch(value); }}/>
     <div className="store-actions">{children}</div>
     <button ref={menuButton} type="button" className="store-menu-toggle" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuOpen} aria-controls="store-navigation" onClick={() => setMenuOpen(open => !open)}>{menuOpen ? <X size={22}/> : <Menu size={22}/>}</button>
-    <nav id="store-navigation" aria-label="Navegación principal" onClick={() => setMenuOpen(false)}><Link to="/#catalogo">Catálogo</Link><Link to="/nosotros">Nosotros</Link></nav>
+    <nav id="store-navigation" aria-label="Navegación principal" onClick={() => setMenuOpen(false)}><Link to="/#catalogo">Catálogo</Link><Link to="/nosotros">Nosotros</Link><Link to="/contactanos" aria-current={location.pathname === '/contactanos' ? 'page' : undefined}>Contáctanos</Link></nav>
   </header>;
 }

@@ -28,6 +28,7 @@ export default function App() {
     <Route path="/producto/:id" element={<StorePage/>}/>
     <Route path="/favoritos" element={<StorePage/>}/>
     <Route path="/nosotros" element={<StorePage/>}/>
+    <Route path="/contactanos" element={<StorePage/>}/>
     <Route path="/politicas/:slug" element={<StorePage/>}/>
     <Route path="/login" element={session ? <Navigate to={session.role === 'ADMIN' ? '/admin' : '/'} replace/> : <LoginPage/>}/>
     <Route path="/registro" element={session ? <Navigate to="/" replace/> : <LoginPage register/>}/>
