@@ -67,9 +67,6 @@
 .store .cart-panel { width: min(100%, 440px); padding: 22px; }
 .store .cart-panel h2 { font-size: 25px; }
 
-@media (min-width: 1440px) {
-  .store .product-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-}
 @media (max-width: 1099px) {
   .store .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
