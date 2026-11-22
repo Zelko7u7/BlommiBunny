@@ -22,7 +22,7 @@ export default function BannerImageField({ label, value, optional = false, disab
  return <div className="banner-image-field"><strong>{label}{optional ? ' (opcional)' : ''}</strong>
   {(preview || value) && <img src={preview || value!.url} alt={`Vista previa: ${label}`}/>}
   <label className="banner-file-button">{value ? 'Reemplazar imagen' : 'Seleccionar imagen'}<input type="file" accept="image/jpeg,image/png,image/webp" disabled={disabled || busy} onChange={e => { const next = e.target.files?.[0]; e.target.value = ''; if (next) void upload(next); }}/></label>
-  <small>JPG, PNG o WebP · hasta 5 MB. {optional ? 'Si no cargas otra, se mostrará completa la de escritorio.' : 'Referencia: 1800 × 310 px.'}</small>
+  <small>JPG, PNG o WebP · hasta 5 MB. {optional ? 'Diseña a 900 × 1000 px. Zona segura: 400 px arriba, 144 px por lado y 120 px abajo. Sin esta versión se usa la de escritorio.' : 'Diseña a 1920 × 540 px. Zona segura: 270 px arriba, 160 px por lado y 80 px abajo. Extiende el fondo hasta los bordes.'}</small>
   {busy && <div role="status"><progress value={progress} max={100}/><span>{progress >= 99 ? 'Procesando imagen en Cloudinary…' : `Subiendo… ${progress}%`}</span></div>}
   {error && <p className="error" role="alert">{error}</p>}
   {file && !busy && <div className="banner-actions"><button type="button" disabled={disabled} onClick={() => void upload(file)}>Reintentar subida</button><button type="button" disabled={disabled} onClick={() => { setFile(null); setError(''); onState('ready'); }}>Descartar selección</button></div>}

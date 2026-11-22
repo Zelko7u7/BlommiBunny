@@ -1,5 +1,11 @@
 # Fotografías desde administración
 
+## Diagnóstico local del 22 de noviembre de 2026
+
+Se corrigió un bloqueo de conexión del backend al ejecutarse en un entorno con red restringida. Las mismas credenciales respondieron correctamente al ping autenticado de solo lectura fuera del aislamiento. Se reinició únicamente el backend con acceso de red, manteniendo el mismo JAR y validación de esquema; frontend conservado. No se repitieron subidas ni se modificaron imágenes o productos.
+
+En futuras sesiones, que la API local responda no demuestra que Java pueda acceder a Cloudinary. Un arranque restringido puede producir «No pudimos subir la fotografía al servicio de imágenes» aunque formato y dimensiones sean válidos. Revisar la conectividad del proceso servidor antes de cambiar el arte o las credenciales. El mensaje es genérico y también puede cubrir otros fallos del proveedor; no atribuir todos los casos a esta misma causa. La subida posterior de la propietaria quedó confirmada mediante lectura de la API pública: banner 6 con sus versiones de escritorio y móvil, sin repetir subidas durante el diagnóstico.
+
 Los banners promocionales utilizan la misma conexión privada, con subida exclusiva ADMIN en `/api/admin/banners/images`, URL segura, public_id y dimensiones. Se organizan en `bloomi-bunny/banners`; no utilizan almacenamiento local. Su administración, programación, migración inicial y entrega optimizada están en [Banners promocionales](BANNERS_PROMOCIONALES.md).
 
 ## Catálogo existente en Cloudinary

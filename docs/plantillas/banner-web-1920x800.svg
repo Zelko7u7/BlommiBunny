@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="800" viewBox="0 0 1920 800">
+ <rect width="1920" height="800" fill="#EBDFF7"/>
+ <rect width="1920" height="400" fill="#9270C4" fill-opacity=".18"/>
+ <rect y="680" width="1920" height="120" fill="#9270C4" fill-opacity=".18"/>
+ <path d="M160 0V800M1760 0V800M0 400H1920M0 680H1920" stroke="#553184" stroke-width="2" stroke-dasharray="12 9"/>
+ <rect x="160" y="400" width="1600" height="280" fill="#FCF9FF" fill-opacity=".8" stroke="#553184" stroke-width="3"/>
+ <g font-family="Arial, sans-serif" fill="#35204F" text-anchor="middle">
+  <text x="960" y="100" font-size="44" font-weight="bold">WEB · 1920 × 800 px</text>
+  <text x="960" y="200" font-size="34">Fondo y decoración hasta los bordes</text>
+  <text x="960" y="258" font-size="32">Primeros 400 px: sin textos ni productos importantes</text>
+  <text x="960" y="310" font-size="28">El header transparente se superpone en esta zona</text>
+  <text x="960" y="500" font-size="46" font-weight="bold">ZONA PARA EL MENSAJE PRINCIPAL</text>
+  <text x="960" y="566" font-size="32">x: 160–1760 · y: 400–680</text>
+  <text x="960" y="624" font-size="28">Título, precio, promoción y elementos esenciales</text>
+  <text x="960" y="750" font-size="28">120 px inferiores libres de información importante · indicadores del carrusel</text>
+ </g>
+</svg>

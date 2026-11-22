@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type Ref } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { PublicBanner } from '../../services/banners';
 import BannerArtwork from './BannerArtwork';
@@ -9,9 +9,10 @@ type Props = {
   getButtonHref: (banner: PublicBanner) => string;
   onButtonClick?: (event: MouseEvent<HTMLAnchorElement>, href: string) => void;
   interval?: number;
+  headerMarkerRef?: Ref<HTMLSpanElement>;
 };
 
-export default function BannerCarousel({ banners, getButtonHref, onButtonClick, interval = 6000 }: Props) {
+export default function BannerCarousel({ banners, getButtonHref, onButtonClick, interval = 6000, headerMarkerRef }: Props) {
   const [index, setIndex] = useState(0);
   const [focused, setFocused] = useState(false);
   const [touching, setTouching] = useState(false);
@@ -65,7 +66,9 @@ export default function BannerCarousel({ banners, getButtonHref, onButtonClick, 
 
   if (!banners.length) return null;
   const mobileRatio = Math.min(...banners.map(b => (b.mobileImage ?? b.desktopImage).width / (b.mobileImage ?? b.desktopImage).height));
-  return <section className={`store-hero welcome-hero hero-carousel${banners.some(b => b.headline || b.description) ? ' has-captions' : ''}`} style={{ '--mobile-ratio': mobileRatio } as CSSProperties} role="region" aria-roledescription="carrusel" aria-label="Promociones de Bloomi Bunny"
+  // Fit the tallest desktop art, so every slide can use the entire width.
+  const desktopRatio = Math.min(...banners.map(b => b.desktopImage.width / b.desktopImage.height));
+  return <section className="store-hero welcome-hero hero-carousel" style={{ '--mobile-ratio': mobileRatio, '--desktop-ratio': desktopRatio } as CSSProperties} role="region" aria-roledescription="carrusel" aria-label="Promociones de Bloomi Bunny"
     onPointerEnter={event => { if (event.pointerType !== 'touch') setHovered(true); }} onPointerLeave={() => setHovered(false)}
     onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}
     onPointerDownCapture={() => setInteraction(current => current + 1)}
@@ -75,6 +78,7 @@ export default function BannerCarousel({ banners, getButtonHref, onButtonClick, 
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); select(active + (event.key === 'ArrowRight' ? 1 : -1)); }
       else if (event.key === 'Home' || event.key === 'End') { event.preventDefault(); select(event.key === 'Home' ? 0 : banners.length - 1); }
     }}>
+    <span ref={headerMarkerRef} className="hero-header-marker" aria-hidden="true"/>
     <div className="hero-slides" id={`${id}-slides`}>
       {banners.map((banner, position) => <article key={banner.id} id={`${id}-${banner.id}`} className={`hero-slide${position === active ? ' is-active' : ''}`}
         aria-roledescription="diapositiva" aria-label={`${position + 1} de ${banners.length}: ${banner.altText}`} aria-hidden={position !== active} inert={position !== active}>
@@ -84,7 +88,6 @@ export default function BannerCarousel({ banners, getButtonHref, onButtonClick, 
           setInteraction(current => current + 1); onButtonClick?.(event, getButtonHref(banner));
         }}>
           {(position === active || position === previous.current) && <BannerArtwork banner={banner} eager={position === active} onFailure={() => setFailed(current => [...current, banner.desktopImage.url])}/>}
-          <div className="hero-caption">{banner.headline && <h2>{banner.headline}</h2>}{banner.description && <p>{banner.description}</p>}</div>
         </a>
       </article>)}
     </div>

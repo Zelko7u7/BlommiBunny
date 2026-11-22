@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+ <rect width="900" height="1200" fill="#EBDFF7"/>
+ <rect width="900" height="400" fill="#9270C4" fill-opacity=".18"/>
+ <rect y="1080" width="900" height="120" fill="#9270C4" fill-opacity=".18"/>
+ <path d="M144 0V1200M756 0V1200M0 400H900M0 1080H900" stroke="#553184" stroke-width="2" stroke-dasharray="12 9"/>
+ <rect x="144" y="400" width="612" height="680" fill="#FCF9FF" fill-opacity=".8" stroke="#553184" stroke-width="3"/>
+ <g font-family="Arial, sans-serif" fill="#35204F" text-anchor="middle">
+  <text x="450" y="100" font-size="40" font-weight="bold">MÓVIL · 900 × 1200 px</text>
+  <text x="450" y="190" font-size="28">Fondo y decoración hasta los bordes</text>
+  <text x="450" y="260" font-size="28">Primeros 400 px sin texto importante</text>
+  <text x="450" y="316" font-size="26">Zona del logo, búsqueda y controles</text>
+  <text x="450" y="530" font-size="38" font-weight="bold">ZONA DEL MENSAJE</text>
+  <text x="450" y="598" font-size="28">x: 144–756</text>
+  <text x="450" y="646" font-size="28">y: 400–1080</text>
+  <text x="450" y="754" font-size="28">Título breve, promoción</text>
+  <text x="450" y="804" font-size="28">y producto protagonista</text>
+  <text x="450" y="920" font-size="25">144 px laterales para las flechas</text>
+  <text x="450" y="1148" font-size="26">120 px inferiores para los indicadores</text>
+ </g>
+</svg>

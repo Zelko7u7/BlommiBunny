@@ -10,13 +10,13 @@ import type { StoreProduct } from '../types';
 import ProductCard from '../components/store/ProductCard';
 import ProductRecommendations from '../components/store/ProductRecommendations';
 import CatalogFilters from '../components/store/CatalogFilters';
-import StoreSearch from '../components/store/StoreSearch';
+import StoreHeader from '../components/store/StoreHeader';
+import { useStoreHeader } from '../hooks/useStoreHeader';
 import CartDialog from '../components/store/CartDialog';
 import ProductPhoto from '../components/store/ProductPhoto';
 import StoreHero from '../components/store/StoreHero';
 import WhatsAppCheckout from '../components/store/WhatsAppCheckout';
 import IntroSplash from '../components/store/IntroSplash';
-import BrandLogo from '../components/common/BrandLogo';
 import RevealOnScroll from '../components/store/RevealOnScroll';
 import { useAuth } from '../contexts/AuthContext';
 import { readCart, changeQuantity, cartLines } from '../services/cart';
@@ -27,6 +27,7 @@ export default function StorePage() {
 }
 
 function Storefront({ cartKey }: { cartKey: string }) {
+  const { storeRef, headerRef, heroMarkerRef, hasHero, transparent } = useStoreHeader();
   const { session, logout } = useAuth();
   const { id: productId } = useParams();
   const location = useLocation();
@@ -113,25 +114,24 @@ function Storefront({ cartKey }: { cartKey: string }) {
     else if (location.hash === '#catalogo') document.getElementById('catalogo')?.scrollIntoView();
     else window.scrollTo(0, 0);
   }, [productId, location.hash, location.pathname]);
+  useEffect(() => {
+    // Banners can arrive after an initial /#catalogo navigation.
+    if (hasHero && location.hash === '#catalogo') document.getElementById('catalogo')?.scrollIntoView();
+  }, [hasHero, location.hash]);
 
-  return <div className="store">
-    <header className="store-header">
-      <Link to="/" className="store-brand" aria-label="Bloomi Bunny, inicio"><BrandLogo priority/></Link>
-      <StoreSearch query={query} onChange={catalogPage ? value => updateFilter('q', value) : undefined} onSearch={searchCatalog}/>
-      <div className="store-actions">
+  return <div className="store" ref={storeRef}>
+    <StoreHeader headerRef={headerRef} transparent={transparent && location.pathname === '/'} query={query} onQueryChange={catalogPage ? value => updateFilter('q', value) : undefined} onSearch={searchCatalog}>
         {session ? <><span className="store-username">Hola, {session.username}</span>{session.role === 'ADMIN' && <Link to="/admin" aria-label="Administración"><Shield/><span className="admin-link-label">Administración</span></Link>}<button onClick={logout} aria-label="Cerrar sesión"><LogOut/></button></> : <Link to="/login" aria-label="Iniciar sesión"><UserRound/></Link>}
         <button className="favorites-header" onClick={() => session ? navigate('/favoritos') : requestLogin()} aria-label={`Favoritos${session ? `: ${favorites.data?.length ?? 0} productos` : ', inicia sesión'}`} title="Favoritos"><Heart/>{session && <b>{favorites.data?.length ?? 0}</b>}</button>
         <button onClick={event => openCart(event.currentTarget)} aria-label={`Carrito con ${count} productos`}><ShoppingBag/><b>{count}</b></button>
-      </div>
-      <nav aria-label="Navegación principal"><Link to="/#catalogo">Catálogo</Link><Link to="/nosotros">Nosotros</Link></nav>
-    </header>
+    </StoreHeader>
     {informationalPage ? <LegalPage/> : productId ? <ProductDetails key={productId} backTo={location.state?.catalogBackTo ?? '/#catalogo'} product={purchaseProduct} variants={detail.data?.variants} onSelectVariant={id => setSelectedVariant({routeId: productId, id})} loading={detail.isLoading} error={detail.error} validId={validProductId(productId)} favorite={favoriteIds.has(purchaseProduct?.id ?? Number(productId))} favoriteDisabled={favoriteDisabled} onFavorite={() => toggleFavorite(purchaseProduct?.id ?? Number(productId))} cartQuantity={purchaseProduct ? Math.min(cart.find(item => item.productId === purchaseProduct.id)?.quantity ?? 0, purchaseProduct.stock) : 0} onRetry={() => detail.refetch()} onOpenCart={openCart} onAdd={quantity => {
       if (!purchaseProduct || detail.isError) return;
       const product = purchaseProduct;
       setCart(current => changeQuantity(current, product, (current.find(item => item.productId === product.id)?.quantity ?? 0) + quantity));
       toast.success('Producto agregado al carrito', {description: product.shade ? `${product.name} · ${product.shade}` : product.name});
     }} recommendations={purchaseProduct && !detail.isError && !isError ? <ProductRecommendations key={purchaseProduct.id} current={purchaseProduct} products={data} cart={cart} backTo={location.state?.catalogBackTo ?? '/#catalogo'} onAdd={addProduct}/> : undefined}/> : <>
-    {!favoritesPage && <StoreHero/>}
+    {!favoritesPage && <StoreHero headerMarkerRef={heroMarkerRef}/>}
     <main id="catalogo" className="store-catalog">
       <RevealOnScroll className="store-section-title"><div><span className="eyebrow">{favoritesPage ? 'TU COLECCIÓN' : 'NUESTRA COLECCIÓN'}</span><h2>{favoritesPage ? 'Mis favoritos' : 'Encuentra tus favoritos'}</h2></div></RevealOnScroll>
       {(!favoritesPage || session) && <CatalogFilters key={location.pathname} category={category} sort={sort} categories={categories} onChange={updateFilter} onReset={clearRefinements}/>}

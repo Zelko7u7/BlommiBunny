@@ -1,11 +1,11 @@
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useEffect, useState, type MouseEvent, type Ref } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation, useNavigate } from 'react-router-dom';
 import BannerCarousel from './BannerCarousel';
 import { bannerApi } from '../../services/banners';
 import { heroBannerHref } from '../../services/heroNavigation';
 
-export default function StoreHero() {
+export default function StoreHero({ headerMarkerRef }: { headerMarkerRef?: Ref<HTMLSpanElement> }) {
   const location = useLocation(), navigate = useNavigate();
   const query = useQuery({ queryKey: ['public-banners'], queryFn: bannerApi.public, refetchInterval: 15000, refetchOnWindowFocus: true, retry: 1 });
   const [now, setNow] = useState(Date.now());
@@ -24,5 +24,5 @@ export default function StoreHero() {
   }
   if (query.isError || !Array.isArray(query.data)) return null;
   const banners = query.data.filter(b => !b.endsAt || new Date(b.endsAt).getTime() > now);
-  return <BannerCarousel banners={banners} getButtonHref={banner => heroBannerHref(banner.href, location.search)} onButtonClick={follow}/>;
+  return <BannerCarousel banners={banners} headerMarkerRef={headerMarkerRef} getButtonHref={banner => heroBannerHref(banner.href, location.search)} onButtonClick={follow}/>;
 }

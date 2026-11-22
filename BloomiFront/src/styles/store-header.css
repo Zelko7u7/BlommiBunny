@@ -1,0 +1,69 @@
+/* One public header: its dimensions never change between visual states. */
+.store { --store-header-height: 140px; }
+.store .store-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  isolation: isolate;
+  background: rgb(252 249 255 / .96);
+  border-bottom-color: transparent;
+  box-shadow: 0 4px 20px rgb(53 32 79 / .07);
+  transition: background-color 300ms ease, box-shadow 300ms ease;
+}
+.store .store-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(252 249 255 / .86), rgb(252 249 255 / .74) 75%, rgb(252 249 255 / .62));
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.store .store-header[data-header-state='transparent'] { background-color: transparent; box-shadow: none; }
+.store .store-header[data-header-state='transparent']::before { opacity: 1; }
+.store .store-header nav a, .store .store-header .store-actions a,
+.store .store-header .store-actions button, .store .store-header .store-username { color: #35204F; }
+.store .store-header .store-actions button, .store .store-header .store-actions > a { min-width: 44px !important; min-height: 44px; }
+.store .store-header nav a { min-height: 44px; }
+.store .store-header :is(a, button):focus-visible { outline: 2px solid #553184; outline-offset: 3px; border-radius: 6px; }
+.store .store-header .store-search { background: rgb(255 255 255 / .9); }
+.store .store-menu-toggle { display: none; }
+.store .store-catalog { scroll-margin-top: calc(var(--store-header-height) + 16px); }
+.store :is(a, button, input, select, textarea, [tabindex]) { scroll-margin-top: calc(var(--store-header-height) + 16px); }
+
+/* The artwork itself starts behind the header. No spacer or HTML captions.
+   Reserve enough slide height for controls below the header, without cropping. */
+.store .store-hero.welcome-hero {
+  --hero-height: max(calc(var(--store-header-height) + 240px), calc(100vw / var(--desktop-ratio)));
+  margin-top: calc(-1 * var(--store-header-height));
+  padding: 0;
+  height: var(--hero-height);
+  min-height: var(--hero-height);
+}
+.store .welcome-hero .hero-header-marker { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
+.store .store-hero.welcome-hero > .hero-slides { height: 100%; grid-template-rows: minmax(0, 1fr); }
+.store .welcome-hero .hero-controls { top: var(--store-header-height); }
+
+@supports (backdrop-filter: blur(12px)) {
+  .store .store-header[data-header-state='solid'] { background-color: rgb(252 249 255 / .92); backdrop-filter: blur(12px); }
+}
+@media (max-width: 899px) {
+  .store .store-header {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    grid-template-areas: 'brand brand actions' 'menu search search';
+    padding-bottom: 12px;
+  }
+  .store .store-menu-toggle { grid-area: menu; display: grid; place-items: center; width: 44px; height: 48px; padding: 0; border: 1px solid var(--color-border); border-radius: 10px; background: rgb(252 249 255 / .9); color: #35204F; cursor: pointer; }
+  .store .store-header nav { display: none; position: absolute; top: calc(100% + 6px); left: var(--store-gutter); right: var(--store-gutter); margin: 0; padding: 10px; border: 1px solid var(--color-border); border-radius: 12px; background: #FCF9FF; box-shadow: 0 8px 24px rgb(53 32 79 / .12); }
+  .store .store-header[data-menu-open='true'] nav { display: flex; flex-direction: column; gap: 4px; }
+  .store .store-header nav a { padding: 0 14px; border-radius: 8px; }
+  .store .store-header nav a:hover { background: var(--color-primary-light); }
+  .store .store-header .store-actions { gap: 2px; }
+}
+@media (max-width: 767px) {
+  .store .store-hero.welcome-hero { --hero-height: max(calc(var(--store-header-height) + 240px), calc(100vw / var(--mobile-ratio))); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .store .store-header, .store .store-header::before { transition: none; }
+}
