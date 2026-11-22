@@ -1,5 +1,58 @@
 # Revisión técnica y estado de Bloomi Bunny
 
+## Preparación de commits de la jornada — 22 de noviembre de 2026
+
+Cambios divididos por funcionalidad: header/banners, Nosotros/políticas, Contáctanos, cuadrícula y documentación general. Se retira la excepción de cinco columnas desde1440px: escritorio mantiene cuatro desde1100px, tablet tres, móvil dos y menos de360px una. Compilación TypeScript/Vite y las57 pruebas frontend aprobadas; estas pruebas necesitaron ejecución fuera del aislamiento porque esbuild no podía leer las rutas del proyecto dentro de él. Sin cambios de código backend ni pruebas con escrituras de negocio.
+
+Se alinean las ayudas del editor y las guías con la decisión final de banners1920×540 web y900×1000 móvil. Los formatos y capturas anteriores se conservan como historial; las plantillas1920×800/900×1200 quedan expresamente identificadas como históricas. La subida real posterior al diagnóstico Cloudinary se confirma en su guía. Credenciales, PROJECT_MEMORY.md, .local, node_modules y dist excluidos de Git; no hay despliegue.
+
+## Contáctanos — 22 de noviembre de 2026
+
+Página pública /contactanos integrada en menú de escritorio/móvil y pie. ContactPage/contact.css reutilizan legalProfile; accesos directos WhatsApp/correo, redes oficiales, orientación de soporte y FAQ nativa. StorePage trata la ruta como informativa, conserva búsqueda hacia catálogo y header sólido. Build TypeScript/Vite aprobado y seis anchos 375/430/768/1024/1440/1920 verificados en navegador: navegación, enlaces, menú/foco/Escape, FAQ, carrito y búsqueda. Cero excepciones JS y escrituras API; evidencias en .local/contact-page-2026-11-22/. Sin cambios backend o nuevas dependencias. [Guía de contacto](CONTACTANOS.md).
+
+
+## Nosotros y políticas para prendas y otros artículos — 22 de noviembre de 2026
+
+Actualización de legal.ts, LegalPages, legal.css y copy de metadatos/acceso, sin cambios de lógica comercial. La marca se presenta como emprendimiento virtual de Pasto con maquillaje, cuidado, prendas y detalles; nuevas secciones de Nosotros y orientación de compra. Los seis documentos conservan rutas y amplían tallas, medidas/materiales, cuidados, cambios, errores de entrega, garantía/retracto, abonos y privacidad real de Cloudinary/navegador. Consultadas fuentes oficiales, incluida C-192/26 sobre reembolso por retracto. Datos públicos de memoria conservados; la propietaria confirma ausencia de NIT. No se inventan datos del vendedor ni condiciones fijas; finalized=false y aviso de revisión conservados.
+
+Build final con tipos aprobado. Navegador42 combinaciones (siete páginas ×375/430/768/1024/1440/1920), contactos, enlaces, navegación SPA, fallback de política, acceso/registro y protección administrativa aprobados. Cero excepciones JS y cero escrituras API; capturas375/1440 inspeccionadas. Sin pruebas backend, modificaciones de base, inventario, Cloudinary, nuevas dependencias, commit o push. Servicios activos; evidencias .local/legal-refresh-2026-11-22. Guía nueva [Nosotros y políticas](NOSOTROS_POLITICAS.md).
+
+## Banner web a todo el ancho — 22 de noviembre de 2026
+
+La propietaria reportó que el nuevo banner web quedaba centrado y estrecho. API real: banner6 con escritorio1942×809 y móvil1086×1448, proporciones correctas respecto a1920×800/900×1200. El defecto estaba en elegir la relación más panorámica de los banners activos: los originales1800×310 imponían una altura insuficiente y contain reducía el nuevo arte a925px dentro de1425px disponibles. Corregido con la relación del arte más alto y retiro del máximo escritorio800px. Todos los artes usan el ancho completo, sin recorte ni deformación; el cálculo móvil no cambia. Se refuerza ligeramente el degradado detrás del header para leer navegación sobre el arte oscuro.
+
+Build final con tipos aprobado. Navegador real en375/430/768/1024/1440/1920/2560 y controles ADMIN simulados: ancho pintado igual al ancho del carrusel, sin desbordamiento, altura constante entre diapositivas, transparencia inicial/sólido desde1px, móvil conservado. Captura administrativa1440 inspeccionada. Cero excepciones JS/escrituras API. Evidencias .local/full-width-banner-2026-11-22/before.json y after.json; sin cambios backend, datos, Cloudinary, archivos originales, subida ni rediseño del arte. Servicios activos y sin commit/push.
+
+## Carrusel ampliado y medidas para los artes — 22 de noviembre de 2026
+
+Por solicitud posterior se aumentó 60 px el mínimo del Hero (header + 240) y el límite de escritorio a 800 px. Móvil conserva la proporción sin el límite anterior de 75svh para evitar estrechar el arte en ventanas bajas. Solo CSS público e instrucciones de BannerImageField; sin lógica nueva de carrusel ni cambios comerciales. Referencia vigente: 1920×800 web, 900×1200 móvil; zona superior 400, inferior 120, laterales web 160/móvil 144 px. Guía docs/MEDIDAS_BANNERS.md y plantillas PNG/SVG en docs/plantillas.
+
+Build con tipos aprobado; Chrome aislado verificó 375/430/768/1024/1440/1920 y móvil bajo 375×600 con artes simulados. Zonas seguras medidas respecto al header/flechas/indicadores, contain, sin desbordamientos y sólido desde scrollY=1. Sin nuevas pruebas funcionales o backend por ser un ajuste de dimensiones e instrucciones. Sin excepciones JS de aplicación ni escrituras API; sin subidas reales, cambios de base o inventario. Evidencias .local/banner-sizing-2026-11-22. Servicios existentes activos; navegador aislado cerrado. Sin commit/push.
+
+## Banners de imagen y header realmente superpuesto — 22 de noviembre de 2026
+
+Corrección posterior solicitada por la propietaria: carrusel y preview solo muestran el arte terminado, sin captions. BannersPage retira el editor de títulos/descripciones y genera nombre/alt desde el destino si se omiten; metadatos opcionales accesibles conservados. El contrato existente sigue enviando headline/description vacíos al guardar. No hay migración ni borrado de textos históricos: el frontend los ignora al mostrar promociones.
+
+Eliminado el padding compensatorio del Hero: su imagen empieza desde y=0 detrás del header transparente. Marcador de 1 px con threshold 1 para fondo sólido desde el primer píxel de scroll. Altura responsive estable por proporciones, con mínimo para controles y límite de escritorio/móvil; imágenes completas con contain. Esta corrección sustituye las reglas iniciales de zona reservada y umbral de 24 px documentadas abajo.
+
+Build final con tipos y 57 pruebas frontend aprobados; navegador a 375/430/768/1024/1440/1920 px, primer píxel, retorno, posición estable, rutas/anclas, clic de banner, variantes desktop/móvil simuladas, ausencia/error/fallo de imágenes, splash/autoplay/movimiento reducido. Formulario probado sin escribir textos y con subida/guardado simulados, sin escrituras reales ni cambios backend/PostgreSQL/Cloudinary. Evidencias .local/image-only-banners-2026-11-22/results.json y edges.json; servicios activos, sin commit/push.
+
+## Header público transparente y sticky — 22 de noviembre de 2026
+
+Encabezado único extraído a StoreHeader, con estados transparent/solid, transición de 300 ms y menú móvil sólido. useStoreHeader combina ResizeObserver para la altura real con IntersectionObserver sobre un marcador de 24 px del carrusel efectivamente visible. No hay listener de scroll; los recursos se liberan al desmontar. El Hero comparte la superficie superior y reserva una zona segura para no cubrir imágenes ni textos de banners arbitrarios; se conservan contain, enlaces, gestos y autoplay. Anclas compensadas y sincronización al llegar banners tras un enlace directo a catálogo. Rutas sin Hero y fallos de banners usan estado sólido. Splash, marca, acciones comerciales y administración conservados. Guía: [Encabezado público](HEADER_PUBLICO.md). Servicios existentes activos; cierres anteriores históricos.
+
+Validación del header: build final con tipos y 57 pruebas frontend aprobados; navegador a 375/430/768/1024/1440/1920 px, sin desbordamiento ni cambios de tamaño/posición documental al alternar estados. Comprobados rutas SPA, ancla directa, menú/foco, fallos y ausencia de banners, colores alternativos simulados, imágenes completas de 310 px en escritorio, splash, autoplay y movimiento reducido. Controles ADMIN móviles simulados en navegador y salida sólida sin APIs de observación. Cero excepciones JS y cero escrituras API. Evidencias en .local/sticky-header-2026-11-22/. Backend, base, Cloudinary y fuentes de identidad/auth/carrito/WhatsApp sin cambios. Sin commit/push.
+
+## Cierre y continuidad — 18 de noviembre de 2026
+
+Sesión terminada por petición expresa. Backend, frontend, lanzadores y auxiliares **apagados**: siete procesos comprobados por identidad y ascendencia; verificación final sin procesos de desarrollo asociados ni escuchas en 8080/5173. PostgreSQL compartido, editor y aplicaciones ajenas conservados. Este estado sustituye las menciones de servicios activos inferiores. Evidencias privadas en `.local/session-close-2026-11-18/`; logs, perfiles y respaldos anteriores conservados.
+
+Completado durante la jornada: integración del logotipo oficial y Scroll Reveal; subida segura de fotos y migración de 66 imágenes del catálogo a Cloudinary; restricción de administradora única con migración 012; gestión dinámica de banners con migración aditiva 013 y migración inicial idempotente de los dos originales; corrección del tamaño visual del carrusel; diez recomendaciones de categorías afines, incluidos suéteres y cárdigans; orden predeterminado por fecha real de creación. Detalles de cada funcionalidad en sus secciones y guías, sin registrar secretos.
+
+Últimos commits publicados y verificados en `origin/main`: `12496ae` (banners y ajuste visual), `69c41d8` (recomendaciones/prendas) y `340e341` (novedades). Código final validado con 180 pruebas backend, incluidas 95 integraciones PostgreSQL aisladas, 57 frontend, build TypeScript/Vite y navegador real. Se comprobaron tipos de cada commit y ausencia de credenciales en sus árboles completos. Las pruebas no se repitieron al cerrar; no hubo cambios comerciales, migraciones ni despliegues en este cierre.
+
+Para retomar: leer `PROJECT_MEMORY.md`, conservar `.local/` y verificar datos vigentes antes de cualquier ajuste comercial. Arrancar servicios solo cuando la nueva tarea lo requiera, usando localhost por CORS. Antes de producción: evaluar avisos de dependencias pendientes y auditar Maven, preparar configuración privada/CORS/HTTPS y respaldo restaurable; comprobar migraciones 012/013 en el destino con revisión previa, sin ejecutar todos los SQL históricos indiscriminadamente; elegir alojamiento frontend y coordinar despliegue Heroku. Siguen pendientes segundo factor/limitación de intentos y contenido comercial aún sin confirmar. No hay despliegue de producción autorizado por este cierre. Estos Markdown quedan locales tras el push anterior, sin nuevo commit.
+
 ## Orden predeterminado por novedades — 18 de noviembre de 2026
 
 El catálogo y su selector usan Más recientes como orden inicial. Las respuestas de producto público, detalle, variantes y favoritos incluyen `createdAt`, tomado del campo existente de PostgreSQL; no se usa la fecha editable de ingreso ni la última modificación. No hubo migración ni cambios de datos. Las familias de tonos se ordenan por la incorporación más reciente de sus variantes publicadas, conservando un representante disponible; los empates se resuelven por ID descendente.

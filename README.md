@@ -1,5 +1,31 @@
 # Bloomi Bunny
 
+## Jornada del 22 de noviembre de 2026
+
+Cambios organizados por funcionalidad: header transparente y banners de imagen, Nosotros y políticas del catálogo ampliado, página Contáctanos y tarjetas más grandes con cuatro columnas en escritorio. El catálogo conserva tres columnas en tablet y dos en móvil, con una en pantallas de menos de 360 px. Las medidas finales de los artes son 1920 × 540 web y 900 × 1000 móvil; las plantillas del formato anterior se conservan identificadas como históricas.
+
+Validación de cierre: build TypeScript/Vite y 57 pruebas frontend aprobadas. Las comprobaciones de navegador de cada funcionalidad están documentadas en sus guías. Backend sin modificaciones en esta jornada; datos, credenciales, memoria local, copias privadas y artefactos generados quedan fuera del versionado. Este estado prevalece sobre los cierres históricos inferiores.
+
+**Contáctanos** está disponible en `/contactanos`, en el menú principal, móvil y pie de página. Reúne WhatsApp, correo, Instagram, TikTok y ayuda para compras/cambios con los datos oficiales de la tienda. Guía: [Contacto y soporte](docs/CONTACTANOS.md).
+
+## Nosotros y políticas del catálogo ampliado — 22 de noviembre de 2026
+
+Bloomi Bunny se presenta como emprendimiento local y virtual de Pasto con maquillaje, cuidado personal, prendas, accesorios y otros artículos. Nosotros, pie, metadatos y presentación de acceso actualizados con la identidad lavanda. Las seis políticas contemplan tallas, materiales, cuidados, cambios por preferencia, garantía, retracto, entregas, pagos y privacidad. Contactos confirmados conservados; sin NIT ni condiciones comerciales inventadas. Información comercial todavía en revisión. [Alcance, fuentes y validaciones](docs/NOSOTROS_POLITICAS.md).
+
+## Encabezado público dinámico — 22 de noviembre de 2026
+
+Carrusel ampliado: altura mínima aumentada 60 px y proporciones conservadas. El arte web ocupa todo el ancho incluso al coexistir con banners antiguos más bajos; altura calculada para el arte más alto y sin límite fijo en monitores grandes. Diseñar cada promoción en **1920 × 540 px para web** y **900 × 1000 px para móvil**. [Medidas, márgenes y guías descargables](docs/MEDIDAS_BANNERS.md).
+
+Inicio muestra la imagen del banner realmente detrás del header transparente; desde el primer píxel de scroll aparece su fondo lavanda translúcido con sombra suave y transición de 300 ms, siempre visible arriba. Los banners utilizan únicamente el arte preparado, sin títulos ni descripciones HTML. En administración basta subir la imagen y elegir destino; nombre y etiqueta accesible se generan si se omiten. El logotipo y los controles se conservan. Otras páginas y el inicio sin banners muestran fondo sólido. Menú móvil accesible, anclas compensadas y movimiento reducido incluidos. Detalles y archivos en [Encabezado público](docs/HEADER_PUBLICO.md) y [Banners](docs/BANNERS_PROMOCIONALES.md). Los servicios iniciados para la jornada del 22 permanecen activos; el cierre inferior es histórico.
+
+## Cierre de sesión — 18 de noviembre de 2026
+
+Backend, frontend y auxiliares del proyecto **apagados por petición de la propietaria**. Se cerraron siete procesos identificados por comandos, ascendencia y fechas; no quedan procesos de desarrollo asociados ni escuchas en 8080/5173. PostgreSQL compartido, editor, aplicaciones ajenas y respaldos conservados. Este cierre prevalece sobre los estados activos históricos inferiores; no arrancar de nuevo hasta que una nueva tarea lo requiera.
+
+Avances del día guardados en sus guías: identidad oficial y Scroll Reveal público; fotografías y galerías en Cloudinary; administradora única protegida; banners administrables y ajuste visual; hasta diez recomendaciones con categorías relacionadas y suéteres/cárdigans; catálogo ordenado por fecha de creación. Código publicado en `origin/main` hasta `340e341`: banners `12496ae`, recomendaciones `69c41d8` y novedades `340e341`. Configuración privada y credenciales excluidas.
+
+Validación final del código: 180 pruebas backend (95 integraciones PostgreSQL), 57 frontend, build con tipos y comprobaciones de navegador aprobadas. No se repitieron pruebas ni se modificaron datos durante el cierre. Sigue pendiente el despliegue en Heroku y elegir el alojamiento frontend, con las comprobaciones de producción descritas en [revisión técnica](docs/REVISION_PROYECTO.md). La documentación de este cierre queda guardada localmente, sin un nuevo commit/push.
+
 El catálogo muestra primero los productos **Más recientes**, según su fecha real de creación. En **Filtros → Ordenar por** se puede elegir también Nombre, Precio menor a mayor o Precio mayor a menor. El orden elegido se conserva en la URL; limpiar filtros recupera el orden por novedades sin borrar la búsqueda.
 
 **Te puede interesar** muestra hasta diez productos disponibles, combinando similitud de producto y categorías relacionadas. Reserva espacio para otras familias afines, conservando tonos, precios y controles del carrusel. Reglas y comprobaciones en [Productos relacionados](docs/PRODUCTOS_RELACIONADOS.md).
