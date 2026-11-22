@@ -28,7 +28,7 @@ export default function LoginPage({ register = false }: { register?: boolean }) 
     finally { setLoading(false); }
   }
   return <div className="login">
-    <section className="login-story"><div className="story-content"><span className="story-tag"><Sparkles/> Belleza que florece</span><h1>Tu belleza,<br/>tu propio ritual.</h1><p>Encuentra tus favoritos y descubre nuestra colección de maquillaje y cuidado.</p></div><div className="orb one"/><div className="orb two"/></section>
+    <section className="login-story"><div className="story-content"><span className="story-tag"><Sparkles/> Florece a tu manera</span><h1>Tu estilo,<br/>tu propio universo.</h1><p>Descubre maquillaje, cuidado personal, prendas y detalles con personalidad. Tus próximos favoritos te esperan.</p></div><div className="orb one"/><div className="orb two"/></section>
     <section className="login-form"><form onSubmit={submit} aria-busy={loading}>
       <Link className="login-back" to="/">← Volver a la tienda</Link>
       <Link className="login-logo brand-home" to="/" aria-label="Bloomi Bunny, inicio"><BrandLogo/></Link>

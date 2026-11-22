@@ -7,3 +7,53 @@
 .store .store-footer-content { max-width:none; }
 .store .legal-page { max-width:var(--store-content-max); padding-inline:var(--store-gutter); }
 .store .legal-document { max-width:960px; }
+
+/* The broader collection keeps the existing lavender identity and public layout. */
+.store .about-brand-intro { position:relative; padding:clamp(26px,4vw,54px); border:1px solid var(--color-border); border-radius:24px; background:radial-gradient(ellipse at 100% 0%,rgb(146 112 196 / .2),transparent 62%),linear-gradient(125deg,#FCF9FF,#F4EAFB); }
+.store .about-brand-intro h1 { max-width:16ch; font-size:clamp(36px,4.5vw,64px); line-height:1.1; margin:16px 0 22px; }
+.store .about-brand-intro .legal-intro { max-width:72ch; font-size:17px; }
+.store .about-story { max-width:74ch; font-size:16px; line-height:1.8; color:var(--color-text-secondary); }
+.store .about-location { display:flex; align-items:center; gap:7px; margin:22px 0; font-size:14px; color:var(--color-primary-hover); }
+.store .about-location svg { flex-shrink:0; }
+.store .about-signature { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; color:var(--color-primary-hover); font:500 19px/1.6 Georgia,serif; }
+.store .about-signature span { color:var(--color-text-secondary); font-size:16px; }
+.store .about-catalog-link { display:inline-flex; align-items:center; justify-content:center; min-height:44px; margin-top:12px; padding:10px 18px; border:1px solid var(--color-primary); border-radius:10px; color:var(--color-primary-hover); text-decoration:none; font-size:15px; background:var(--color-surface); }
+.store .about-catalog-link:hover { background:var(--color-primary-light); }
+.store .about-universe { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:26px 0 38px; }
+.store .about-collection { min-width:0; padding:24px; border:1px solid var(--color-border); border-radius:18px; background:var(--color-surface); }
+.store .about-collection-icon { display:grid; place-items:center; width:52px; height:52px; border-radius:16px; color:var(--color-primary-hover); background:var(--color-surface-soft); }
+.store .about-collection h2 { font-size:24px; margin:20px 0 12px; }
+.store .about-collection p,.store .about-shopping p,.store .about-policy-heading p { font-size:16px; line-height:1.8; color:var(--color-text-secondary); margin:0; }
+.store .about-shopping { margin:40px 0; }
+.store .about-shopping h2 { margin-top:10px; }
+.store .about-shopping ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 36px; padding-left:24px; }
+.store .about-shopping li { padding-left:4px; }
+.store .about-shopping li::marker { color:var(--color-primary-hover); font-weight:600; }
+.store .about-shopping li strong { display:block; font-size:16px; line-height:1.5; margin-bottom:10px; }
+.store .about-contact { display:flex; justify-content:space-between; gap:24px; align-items:center; padding:clamp(22px,3vw,36px); border-radius:18px; background:var(--color-surface-soft); }
+.store .about-contact > div { min-width:0; max-width:74ch; }
+.store .about-contact h2 { margin:10px 0 12px; }
+.store .about-contact .primary { display:inline-flex; justify-content:center; align-items:center; gap:8px; min-height:44px; flex-shrink:0; font-size:14px; text-align:center; }
+.store .about-contact .primary svg { flex-shrink:0; }
+.store .about-policy-heading { margin-top:44px; }
+.store .about-policy-heading h2 { margin:10px 0 12px; }
+.store .legal-intro { font-size:16px; }
+.store .legal-document article p { font-size:16px; }
+.store .legal-navigation a { font-size:14px; min-height:44px; display:inline-flex; align-items:center; }
+.store .about-policy-links a { min-height:130px; }
+.store .about-page .store-social-links a { font-size:14px; min-height:44px; }
+.store .legal-identification dl { font-size:14px; }
+@media(max-width:1000px) {
+ .store .about-contact { flex-direction:column; align-items:flex-start; }
+}
+@media(max-width:800px) {
+ .store .about-universe,.store .about-shopping ol { grid-template-columns:1fr; }
+ .store .about-collection { padding:22px; }
+ .store .about-shopping ol { gap:22px; }
+}
+@media(max-width:520px) {
+ .store .about-brand-intro { border-radius:18px; padding:24px 20px; }
+ .store .about-brand-intro .legal-intro { font-size:16px; }
+ .store .about-contact .primary { width:100%; }
+ .store .about-collection h2 { font-size:23px; }
+}
