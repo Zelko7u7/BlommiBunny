@@ -10,13 +10,13 @@ export const legalProfile = {
 };
 
 export const storeStory = {
-  title: 'Tu estilo también florece.',
-  intro: 'Somos Bloomi Bunny, un emprendimiento local y virtual de Pasto, Nariño. Reunimos maquillaje, cuidado personal, prendas y detalles con personalidad para acompañarte a expresar lo que eres, a tu manera.',
-  description: 'Un tono que te encanta, un buzo que va contigo o un pequeño hallazgo para tu día: nuestras colecciones crecen contigo. Explora la tienda, guarda tus favoritos y conversemos por WhatsApp para encontrar tu próxima elección.',
+  title: 'Nosotros',
+  intro: 'Bloomi Bunny es un emprendimiento de Pasto, Nariño, dedicado a la venta de maquillaje, cuidado personal, prendas y accesorios a través de nuestra tienda virtual.',
+  description: 'Queremos que puedas conocer cada producto y elegir con información clara. Por eso, antes de confirmar una compra, revisamos contigo las características que necesites y las condiciones de pago y entrega.',
   collections: [
-    { title: 'Maquillaje y cuidado', text: 'Colores, texturas y pequeños rituales. Consulta los tonos, la presentación y las indicaciones de cada referencia para elegir con información.' },
-    { title: 'Prendas con personalidad', text: 'Buzos, suéteres y cárdigans para darle tu toque a cada look. Revisa la talla y las medidas disponibles; si necesitas orientación, escríbenos antes de comprar.' },
-    { title: 'Detalles para descubrir', text: 'Accesorios y otros artículos que se suman a nuestras colecciones. Cada hallazgo tiene sus propias características, disponibilidad y recomendaciones de uso.' },
+    { title: 'Maquillaje y cuidado', text: 'Productos para tu rutina, con información sobre tonos, presentación y recomendaciones de uso según cada referencia.' },
+    { title: 'Prendas', text: 'Buzos, suéteres y cárdigans. Consulta las tallas, medidas y materiales disponibles para elegir la prenda adecuada.' },
+    { title: 'Accesorios y otros artículos', text: 'Otras referencias que complementan el catálogo, con sus características y disponibilidad indicadas en la tienda.' },
   ],
 };
 
