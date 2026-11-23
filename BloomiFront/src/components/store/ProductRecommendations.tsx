@@ -44,7 +44,7 @@ export default function ProductRecommendations({ current, products, cart, backTo
     element.scrollBy({ left: direction * step * cards, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   return <section className="related-products" aria-labelledby={`${id}-title`}>
-    <div className="related-heading"><RevealOnScroll as="h2" id={`${id}-title`}>TE PUEDE INTERESAR</RevealOnScroll>{navigation.overflow && <div className="related-navigation" role="group" aria-label="Navegar productos relacionados">
+    <div className="related-heading"><RevealOnScroll as="h2" id={`${id}-title`}>Te puede interesar</RevealOnScroll>{navigation.overflow && <div className="related-navigation" role="group" aria-label="Navegar productos relacionados">
       <button type="button" disabled={!navigation.previous} onClick={() => move(-1)} aria-label="Productos relacionados anteriores" aria-controls={`${id}-track`}><ChevronLeft size={22}/></button>
       <button type="button" disabled={!navigation.next} onClick={() => move(1)} aria-label="Productos relacionados siguientes" aria-controls={`${id}-track`}><ChevronRight size={22}/></button>
     </div>}</div>

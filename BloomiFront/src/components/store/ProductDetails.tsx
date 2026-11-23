@@ -29,7 +29,6 @@ export default function ProductDetails({ product, variants = [], onSelectVariant
     <section className="detail-panel">
       <div className="detail-gallery"><ProductGallery key={product.id} product={product}/></div>
       <div className="detail-purchase">
-        <span className="eyebrow">{product.category}</span>
         <h1>{product.name}</h1>
         <button className="detail-secondary detail-favorite" aria-pressed={favorite} disabled={favoriteDisabled} onClick={onFavorite}><Heart size={18} fill={favorite ? 'currentColor' : 'none'}/>{favorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}</button>
         <p className="detail-price">{product.salePrice.toLocaleString('es-CO')} <span>COP</span></p>
@@ -47,7 +46,7 @@ export default function ProductDetails({ product, variants = [], onSelectVariant
         <button className="detail-secondary" onClick={event => onOpenCart(event.currentTarget)}>Ver carrito</button>
       </div>
     </section>
-    <RevealOnScroll as="section" className="detail-description"><h2>Descripción del producto</h2>{(product.description?.trim() || 'La descripción de este producto estará disponible pronto.').split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}<a className="detail-question" href={whatsappUrl(`Hola, Bloomi Bunny. Quisiera más información sobre ${product.name}${product.shade ? `, ${product.shade}` : ''}${product.presentation ? ` (${product.presentation})` : ''}.`)} target="_blank" rel="noopener noreferrer">¿Tienes dudas sobre este producto? Escríbenos →</a></RevealOnScroll>
+    <RevealOnScroll as="section" className="detail-description" aria-labelledby="product-description-title"><h2 id="product-description-title">Descripción del producto</h2><div className="detail-description-content">{(product.description?.trim() || 'La descripción de este producto estará disponible pronto.').split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}<a className="detail-question" href={whatsappUrl(`Hola, Bloomi Bunny. Quisiera más información sobre ${product.name}${product.shade ? `, ${product.shade}` : ''}${product.presentation ? ` (${product.presentation})` : ''}.`)} target="_blank" rel="noopener noreferrer">¿Tienes dudas sobre este producto? Escríbenos →</a></div></RevealOnScroll>
     {recommendations}
   </main>;
 }
