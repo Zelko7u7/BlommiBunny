@@ -8,8 +8,10 @@
   background: #F7EEFF;
   color: #35204F;
   pointer-events: none;
-  animation: intro-splash-exit 500ms cubic-bezier(.65, 0, .35, 1) 2000ms both;
+  animation: intro-splash-exit calc(500ms * var(--intro-speed, 1)) cubic-bezier(.65, 0, .35, 1) calc(2000ms * var(--intro-speed, 1)) both;
 }
+.intro-splash[data-ready="false"],
+.intro-splash[data-ready="false"] * { animation-play-state: paused !important; }
 .intro-splash-text {
   display: flex;
   flex-direction: column;
@@ -23,7 +25,7 @@
   margin: 0;
   width: clamp(208px, 28vw, 320px);
   max-width: 100%;
-  animation: intro-splash-logo 450ms ease-out both;
+  animation: intro-splash-logo calc(450ms * var(--intro-speed, 1)) ease-out both;
 }
 .intro-splash-words {
   position: relative;
@@ -38,14 +40,14 @@
   inset: 0;
   opacity: 0;
 }
-.intro-splash-buy { animation: intro-splash-word 600ms ease-in-out 200ms both; }
-.intro-splash-enjoy { animation: intro-splash-word 600ms ease-in-out 800ms both; }
-.intro-splash-bloom { animation: intro-splash-appear 350ms ease-out 1400ms both; }
+.intro-splash-buy { animation: intro-splash-word calc(600ms * var(--intro-speed, 1)) ease-in-out calc(200ms * var(--intro-speed, 1)) both; }
+.intro-splash-enjoy { animation: intro-splash-word calc(600ms * var(--intro-speed, 1)) ease-in-out calc(800ms * var(--intro-speed, 1)) both; }
+.intro-splash-bloom { animation: intro-splash-appear calc(350ms * var(--intro-speed, 1)) ease-out calc(1400ms * var(--intro-speed, 1)) both; }
 .intro-splash-tagline {
   margin: 0;
   font-size: clamp(18px, 4vw, 25px);
   line-height: 1.4;
-  animation: intro-splash-appear 400ms ease-out 200ms both;
+  animation: intro-splash-appear calc(400ms * var(--intro-speed, 1)) ease-out calc(200ms * var(--intro-speed, 1)) both;
 }
 .intro-splash-tagline span { color: #C9B3E7; }
 @keyframes intro-splash-appear {
