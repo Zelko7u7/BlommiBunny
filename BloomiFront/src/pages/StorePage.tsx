@@ -135,7 +135,7 @@ function Storefront({ cartKey }: { cartKey: string }) {
     }} recommendations={purchaseProduct && !detail.isError && !isError ? <ProductRecommendations key={purchaseProduct.id} current={purchaseProduct} products={data} cart={cart} backTo={location.state?.catalogBackTo ?? '/#catalogo'} onAdd={addProduct}/> : undefined}/> : <>
     {!favoritesPage && <StoreHero headerMarkerRef={heroMarkerRef}/>}
     <main id="catalogo" className="store-catalog">
-      <RevealOnScroll className="store-section-title"><div><span className="eyebrow">{favoritesPage ? 'TU COLECCIÓN' : 'NUESTRA COLECCIÓN'}</span><h2>{favoritesPage ? 'Mis favoritos' : 'Encuentra tus favoritos'}</h2></div></RevealOnScroll>
+      <RevealOnScroll className={`store-section-title${favoritesPage ? '' : ' catalog-welcome'}`}><div>{favoritesPage && <span className="eyebrow">TU COLECCIÓN</span>}<h2>{favoritesPage ? 'Mis favoritos' : '¡Bienvenid@ a nuestro catálogo! ♡'}</h2></div></RevealOnScroll>
       {(!favoritesPage || session) && <CatalogFilters key={location.pathname} category={category} sort={sort} categories={categories} onChange={updateFilter} onReset={clearRefinements}/>}
       {favoritesPage && !session ? <p className="state">Inicia sesión para guardar y consultar tus favoritos. <Link to="/login">Ingresar</Link></p> : <>
         {catalogLoading && <p className="catalog-notice" role="status">{favoritesPage ? 'Cargando favoritos…' : 'Consultando precios y disponibilidad…'}</p>}

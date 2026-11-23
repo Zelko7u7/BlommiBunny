@@ -51,6 +51,8 @@
 .store .store-section-title { margin-bottom: 24px; gap: 16px; }
 .store .store-section-title h2 { font-size: clamp(25px, 2.3vw, 32px); margin-top: 6px; }
 .store .store-section-title > span { flex-shrink: 0; }
+.store .catalog-welcome { justify-content:center; text-align:center; }
+.store .catalog-welcome h2 { margin:0; font-family:"Century Gothic", "Aptos", "Segoe UI", sans-serif; font-weight:600; line-height:1.35; letter-spacing:-.025em; text-wrap:balance; }
 .store .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--store-grid-gap); }
 .store .product-card { min-width: 0; border-radius: 14px; box-shadow: 0 4px 16px var(--color-shadow-soft); }
 .store .product-image { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 1; min-height: 0; flex-shrink: 0; overflow: hidden; font-size: 42px; }
