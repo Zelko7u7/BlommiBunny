@@ -16,7 +16,7 @@ public class Product extends BaseEntity {
  @Column(length=1200) private String description;
  @Column(length=80) private String shade;
  @Column(length=80) private String variantGroup;
- @Column(length=80) private String presentation;
+ @Column(length=150) private String presentation;
  @Column(nullable=false,precision=14,scale=2) private BigDecimal purchasePrice=BigDecimal.ZERO;
  @Column(nullable=false,precision=14,scale=2) private BigDecimal salePrice=BigDecimal.ZERO;
  @Column(nullable=false) private int stock;

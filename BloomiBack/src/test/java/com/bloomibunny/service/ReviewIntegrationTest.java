@@ -31,6 +31,10 @@ class ReviewIntegrationTest {
  @Autowired JdbcTemplate jdbc;
  @BeforeEach void reset(){assertTrue(jdbc.queryForObject("select current_schema()",String.class).startsWith("bloomi_sales_test_"));jdbc.execute("truncate table favorite,inventory_movement,sale_item,sale,purchase_item,purchase,expense,product restart identity cascade");}
  Product product(String code,int stock){var p=new Product();p.setName("Producto compartido");p.setCode(code);p.setCategory(categories.findAll().getFirst());p.setStock(stock);p.setSalePrice(new BigDecimal("12000.25"));p.setPurchasePrice(new BigDecimal("5000.50"));return products.saveAndFlush(p);}
+ @Test void presentationOf150CharactersPersistsWithoutChangingStockOrPrice(){
+  var p=product("PRESENTATION-150",4);var presentation="a".repeat(150);p.setPresentation(presentation);products.saveAndFlush(p);
+  var saved=service.get(p.getId());assertEquals(presentation,saved.presentation());assertEquals(4,saved.stock());assertEquals(0,new BigDecimal("12000.25").compareTo(saved.salePrice()));assertEquals(0,movements.count());
+ }
  @Test void originalCreationTimeIsExposedAndSurvivesLaterEdits(){
   var p=product("CREATION-TIME",1);var created=service.get(p.getId()).createdAt();assertNotNull(created);
   assertEquals(created,new StoreController(service).get(p.getId()).createdAt());

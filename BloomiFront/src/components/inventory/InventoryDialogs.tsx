@@ -76,7 +76,7 @@ function ProductFormDialog({ product, onClose, onSave, busy }: { product?: Produ
           <label>Precio de venta (COP)<input name="salePrice" type="number" min="0" step="0.01" required placeholder="Ej. 15000" defaultValue={product?.salePrice ?? ''}/></label>
           <label>{product ? 'Stock actual' : 'Stock inicial'}<input name="stock" type="number" min="0" max="2147483647" step="1" defaultValue={product?.stock ?? 0} required/></label>
           <label>Stock mínimo<input name="minimumStock" type="number" min="0" max="2147483647" step="1" defaultValue={product?.minimumStock ?? 0} required/></label>
-          <label>Presentación<input name="presentation" maxLength={80} placeholder="Ej. 3 ml o kit de 3 unidades" defaultValue={product?.presentation ?? ''}/></label>
+          <label>Presentación<input name="presentation" maxLength={150} placeholder="Ej. 3 ml o kit de 3 unidades" defaultValue={product?.presentation ?? ''}/><small>Hasta 150 caracteres.</small></label>
           <label>Tono<input name="shade" maxLength={80} defaultValue={product?.shade ?? ''}/></label>
           <label className="form-wide">Grupo de tonalidades<input name="variantGroup" maxLength={80} defaultValue={product?.variantGroup ?? ''} placeholder="Ej. labial-doble-vaquero-toy-story"/><small>Usa el mismo grupo para reunir los tonos en una ficha. Cada tono conserva su código, precio y stock.</small></label>
           <label className="form-wide">Descripción<textarea name="description" maxLength={1200} rows={2} defaultValue={product?.description ?? ''}/></label>
