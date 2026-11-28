@@ -46,7 +46,7 @@ class AccessControlTest {
   @Bean AppUserRepository users(){return mock(AppUserRepository.class);}
   @Bean JwtService jwt(){var jwt=new JwtService();ReflectionTestUtils.setField(jwt,"secret","test-bloomi-secret-long-enough-for-hmac-256-signing");ReflectionTestUtils.setField(jwt,"expiration",86400000L);return jwt;}
   @Bean JwtAuthFilter filter(JwtService jwt,AppUserRepository users){return new JwtAuthFilter(jwt,users);}
-  @Bean static org.springframework.context.support.PropertySourcesPlaceholderConfigurer properties(){var config=new org.springframework.context.support.PropertySourcesPlaceholderConfigurer();var p=new Properties();p.setProperty("app.cors.allowed-origin","http://localhost:5173");p.setProperty("jwt.secret","test-bloomi-secret-long-enough-for-hmac-256-signing");p.setProperty("jwt.expiration-ms","86400000");config.setProperties(p);return config;}
+  @Bean static org.springframework.context.support.PropertySourcesPlaceholderConfigurer properties(){var config=new org.springframework.context.support.PropertySourcesPlaceholderConfigurer();var p=new Properties();p.setProperty("app.cors.allowed-origin","http://localhost:5173,https://bloomibunny.com,https://www.bloomibunny.com,https://bloomibunny.pages.dev");p.setProperty("jwt.secret","test-bloomi-secret-long-enough-for-hmac-256-signing");p.setProperty("jwt.expiration-ms","86400000");config.setProperties(p);return config;}
  }
 
  @Autowired WebApplicationContext context;
@@ -76,6 +76,13 @@ class AccessControlTest {
   mvc.perform(get("/api/store/products")).andExpect(status().isOk()).andExpect(jsonPath("$.content[0].salePrice").value(12000)).andExpect(jsonPath("$.content[0].purchasePrice").doesNotExist()).andExpect(jsonPath("$.content[0].profit").doesNotExist()).andExpect(jsonPath("$.content[0].supplier").doesNotExist());
   mvc.perform(get("/api/products")).andExpect(status().isUnauthorized());
   mvc.perform(get("/api/products/summary")).andExpect(status().isUnauthorized());
+ }
+ @Test void corsAllowsOnlyConfiguredStoreOrigins()throws Exception{
+  for(var origin:List.of("http://localhost:5173","https://bloomibunny.com","https://www.bloomibunny.com","https://bloomibunny.pages.dev"))
+   mvc.perform(options("/api/store/products").header("Origin",origin).header("Access-Control-Request-Method","GET"))
+    .andExpect(status().isOk()).andExpect(header().string("Access-Control-Allow-Origin",origin)).andExpect(header().string("Access-Control-Allow-Credentials","true"));
+  mvc.perform(options("/api/store/products").header("Origin","https://attacker.example").header("Access-Control-Request-Method","GET"))
+   .andExpect(status().isForbidden());
  }
  @Test void guestCannotUploadImages()throws Exception{
   mvc.perform(multipart("/api/media/images").file(new org.springframework.mock.web.MockMultipartFile("file","photo.png","image/png",new byte[]{1}))).andExpect(status().isUnauthorized());verifyNoInteractions(imageStorage);

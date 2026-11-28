@@ -13,9 +13,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.*;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.*;
+import java.util.Arrays;
 import java.util.List;
 @Configuration public class SecurityConfig {
- private final JwtAuthFilter filter; @Value("${app.cors.allowed-origin}") private String origin;
+ private final JwtAuthFilter filter; @Value("${app.cors.allowed-origin}") private String origins;
  public SecurityConfig(JwtAuthFilter filter){this.filter=filter;}
  @Bean SecurityFilterChain chain(HttpSecurity http)throws Exception{
   return http.csrf(c->c.disable()).cors(c->c.configurationSource(cors()))
@@ -34,5 +35,5 @@ import java.util.List;
  @Bean PasswordEncoder encoder(){return new BCryptPasswordEncoder();}
  @Bean AuthenticationManager manager(AuthenticationConfiguration c)throws Exception{return c.getAuthenticationManager();}
  @Bean UserDetailsService users(AppUserRepository r){return n->r.findByUsername(n).filter(u->u.isActive()).map(u->User.builder().username(u.getUsername()).password(u.getPassword()).roles(u.getRole().name()).build()).orElseThrow(()->new UsernameNotFoundException(n));}
- @Bean CorsConfigurationSource cors(){var c=new CorsConfiguration();c.setAllowedOrigins(List.of(origin));c.setAllowedMethods(List.of("GET","POST","PUT","PATCH","DELETE","OPTIONS"));c.setAllowedHeaders(List.of("*"));c.setAllowCredentials(true);var s=new UrlBasedCorsConfigurationSource();s.registerCorsConfiguration("/**",c);return s;}
+ @Bean CorsConfigurationSource cors(){var c=new CorsConfiguration();c.setAllowedOrigins(Arrays.stream(origins.split(",")).map(String::trim).filter(o->!o.isEmpty()).toList());c.setAllowedMethods(List.of("GET","POST","PUT","PATCH","DELETE","OPTIONS"));c.setAllowedHeaders(List.of("*"));c.setAllowCredentials(true);var s=new UrlBasedCorsConfigurationSource();s.registerCorsConfiguration("/**",c);return s;}
 }
