@@ -19,6 +19,9 @@ public class Product extends BaseEntity {
  @Column(length=150) private String presentation;
  @Column(nullable=false,precision=14,scale=2) private BigDecimal purchasePrice=BigDecimal.ZERO;
  @Column(nullable=false,precision=14,scale=2) private BigDecimal salePrice=BigDecimal.ZERO;
+ @Column(nullable=false,columnDefinition="integer default 0") private int discountPercent;
+ public int getAppliedDiscountPercent(){return active&&!deleted&&!provisionalData?discountPercent:0;}
+ public BigDecimal getEffectivePrice(){return com.bloomibunny.service.PromotionPricing.price(salePrice,getAppliedDiscountPercent());}
  @Column(nullable=false) private int stock;
  @Column(nullable=false) private int minimumStock;
  private LocalDate entryDate;

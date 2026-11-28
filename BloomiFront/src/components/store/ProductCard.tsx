@@ -1,3 +1,4 @@
+import PromotionLabel from './PromotionLabel';
 import { Heart, Plus } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { catalogPrice, type CatalogEntry } from '../../services/catalog';
@@ -37,6 +38,7 @@ export default function ProductCard({ entry, backTo, cartQuantity, onAdd, indivi
       <h3><Link className="product-title-link" to={to} state={state}>{entry.name}</Link></h3>
       {product.presentation && <p>{product.presentation}</p>}
       {product.variantGroup && <p className="catalog-tones">{individualTone ? product.shade : `${entry.variants.length} ${entry.variants.length === 1 ? 'tonalidad' : 'tonalidades'}`}</p>}
+      {entry.variants.length === 1 ? <PromotionLabel product={product}/> : entry.variants.some(v => (v.discountPercent ?? 0) > 0) && <span className="promotion-badge">Hay tonos en oferta</span>}
       <strong>{`${entry.variants.some(variant => variant.salePrice !== product.salePrice) ? 'Desde ' : ''}${catalogPrice(entry).toLocaleString('es-CO')} COP`}</strong>
       {product.variantGroup ? <Link className="primary catalog-choose-tone" to={to} state={state}>Elegir tonalidad</Link> : <button type="button" className="primary" disabled={product.stock <= 0 || maximum} onClick={event => { event.stopPropagation(); onAdd(product); }}><Plus size={16}/>{product.stock <= 0 ? 'Agotado' : maximum ? 'Máximo disponible' : 'Agregar'}</button>}
     </div>

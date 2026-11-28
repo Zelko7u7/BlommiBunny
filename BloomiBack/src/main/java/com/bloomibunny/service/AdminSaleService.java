@@ -57,7 +57,7 @@ public class AdminSaleService {
    var product=locked.get(line.productId());
    if(product.isProvisionalData())throw new BusinessException("Confirma los datos provisionales de "+product.getName()+" antes de venderlo.");
    if(product.getStock()<line.quantity())throw new BusinessException("Stock insuficiente para "+product.getName()+tone(product)+". Actualiza los productos y revisa la cantidad.");
-   var price=amount(line.unitPrice()==null?product.getSalePrice():line.unitPrice());
+   var price=amount(line.unitPrice()==null?product.getEffectivePrice():line.unitPrice());
    var item=new SaleItem();item.setSale(sale);item.setProduct(product);item.setQuantity(line.quantity());item.setUnitPrice(price);
    item.setSubtotal(amount(price.multiply(BigDecimal.valueOf(line.quantity()))));item.setProductName(product.getName());item.setProductCode(product.getCode());item.setShade(product.getShade());
    var allocations=lots.consume(product,line.quantity());item.getCostAllocations().addAll(allocations);

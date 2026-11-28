@@ -1,3 +1,4 @@
+import PromotionLabel from './PromotionLabel';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Minus, Plus, ShoppingBag, Heart } from 'lucide-react';
@@ -31,7 +32,7 @@ export default function ProductDetails({ product, variants = [], onSelectVariant
       <div className="detail-purchase">
         <h1>{product.name}</h1>
         <button className="detail-secondary detail-favorite" aria-pressed={favorite} disabled={favoriteDisabled} onClick={onFavorite}><Heart size={18} fill={favorite ? 'currentColor' : 'none'}/>{favorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}</button>
-        <p className="detail-price">{product.salePrice.toLocaleString('es-CO')} <span>COP</span></p>
+        <PromotionLabel product={product}/><p className="detail-price">{product.salePrice.toLocaleString('es-CO')} <span>COP</span></p>
         {variants.length > 0 && <fieldset className="detail-tones"><legend>Elige la tonalidad</legend><div>{variants.map(variant => <button type="button" key={variant.id} aria-pressed={variant.id === product.id} onClick={() => onSelectVariant(variant.id)}>{variant.shade || 'Tono sin nombre'}{variant.stock === 0 && <small>Agotado</small>}</button>)}</div><p>Cada tonalidad tiene su propio stock.</p></fieldset>}
         <span className={`detail-stock ${product.stock > 0 ? '' : 'sold-out'}`}>{product.stock > 0 ? 'Disponible' : 'Agotado'}</span>
         <dl className="detail-features">

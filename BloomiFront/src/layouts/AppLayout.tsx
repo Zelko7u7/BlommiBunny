@@ -7,7 +7,7 @@ import BrandLogo from '../components/common/BrandLogo';
 
 const groups = [
  ['GENERAL', [['/admin', 'Dashboard', BarChart3]]],
- ['TIENDA', [['/admin/banners', 'Banners promocionales', Images]]],
+ ['TIENDA', [['/admin/promociones', 'Promociones', Tags], ['/admin/banners', 'Banners promocionales', Images]]],
  ['OPERACIÓN', [['/admin/inventario', 'Inventario', Boxes], ['/admin/ventas', 'Ventas', ShoppingBag], ['/admin/compras', 'Compras', PackagePlus], ['/admin/gastos', 'Gastos', ReceiptText]]],
  ['CATÁLOGOS', [['/admin/categorias', 'Categorías', Tags], ['/admin/marcas', 'Marcas', Sparkles], ['/admin/proveedores', 'Proveedores', Truck], ['/admin/clientes', 'Clientes', UsersRound]]],
 ] as const;
