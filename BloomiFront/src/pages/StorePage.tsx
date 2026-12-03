@@ -94,7 +94,7 @@ function Storefront({ cartKey }: { cartKey: string }) {
   const cartTrigger = useRef<HTMLElement | null>(null);
   const openCart = (trigger: HTMLElement) => { cartTrigger.current = trigger; void storeProducts.refetch(); setCartOpen(true); };
   useEffect(() => { try { localStorage.setItem(cartKey, JSON.stringify(cart)); } catch { /* Shopping remains available without local storage. */ } }, [cart, cartKey]);
-  const fullCatalog = favoritesPage ? buildCatalog(session ? favorites.data ?? [] : [], true, false) : buildCatalog(data);
+  const fullCatalog = favoritesPage ? buildCatalog(session ? favorites.data ?? [] : [], true, false) : buildCatalog(data, true);
   const categories = [...new Set(fullCatalog.flatMap(entry => entry.variants.map(variant => variant.category)))].sort((a, b) => a.localeCompare(b, 'es'));
   const catalog = filterCatalog(fullCatalog, query, category, sort);
   const catalogLoading = favoritesPage ? !!session && favorites.isLoading : isLoading;

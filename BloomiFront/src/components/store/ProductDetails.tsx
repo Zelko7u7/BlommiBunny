@@ -1,7 +1,7 @@
 import PromotionLabel from './PromotionLabel';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Minus, Plus, ShoppingBag, Heart } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, Heart, MessageCircle } from 'lucide-react';
 import ProductGallery from './ProductGallery';
 import RevealOnScroll from './RevealOnScroll';
 import type { StoreProduct } from '../../types';
@@ -27,27 +27,35 @@ export default function ProductDetails({ product, variants = [], onSelectVariant
   const selected = Math.min(quantity, Math.max(1, available));
   return <main className="product-detail">
     <nav className="detail-breadcrumb" aria-label="Ubicación"><Link to={backTo}><ArrowLeft size={15}/> Volver al catálogo</Link><span>/</span><span>{product.category}</span></nav>
-    <section className="detail-panel">
+    <section className="detail-panel" aria-labelledby="product-title">
       <div className="detail-gallery"><ProductGallery key={product.id} product={product}/></div>
       <div className="detail-purchase">
-        <h1>{product.name}</h1>
-        <button className="detail-secondary detail-favorite" aria-pressed={favorite} disabled={favoriteDisabled} onClick={onFavorite}><Heart size={18} fill={favorite ? 'currentColor' : 'none'}/>{favorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}</button>
-        <PromotionLabel product={product}/><p className="detail-price">{product.salePrice.toLocaleString('es-CO')} <span>COP</span></p>
+        <header className="detail-intro">
+          <h1 id="product-title">{product.name}</h1>
+          {product.presentation && <p className="detail-presentation">{product.presentation}</p>}
+          <button className="detail-secondary detail-favorite" aria-pressed={favorite} disabled={favoriteDisabled} onClick={onFavorite}><Heart size={18} fill={favorite ? 'currentColor' : 'none'}/>{favorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}</button>
+        </header>
+        <div className="detail-price-block">
+          <div><PromotionLabel product={product}/><p className="detail-price">{product.salePrice.toLocaleString('es-CO')} <span>COP</span></p></div>
+          <span className={`detail-stock ${product.stock > 0 ? '' : 'sold-out'}`}>{product.stock > 0 ? 'Disponible' : 'Agotado'}</span>
+        </div>
         {variants.length > 0 && <fieldset className="detail-tones"><legend>Elige la tonalidad</legend><div>{variants.map(variant => <button type="button" key={variant.id} aria-pressed={variant.id === product.id} onClick={() => onSelectVariant(variant.id)}>{variant.shade || 'Tono sin nombre'}{variant.stock === 0 && <small>Agotado</small>}</button>)}</div><p>Cada tonalidad tiene su propio stock.</p></fieldset>}
-        <span className={`detail-stock ${product.stock > 0 ? '' : 'sold-out'}`}>{product.stock > 0 ? 'Disponible' : 'Agotado'}</span>
         <dl className="detail-features">
-          {product.brand && <><dt>Marca</dt><dd>{product.brand}</dd></>}
-          {product.presentation && <><dt>Presentación</dt><dd>{product.presentation}</dd></>}
-          {product.shade && <><dt>Tono</dt><dd>{product.shade}</dd></>}
-          <dt>Categoría</dt><dd>{product.category}</dd>
+          {product.brand && <div><dt>Marca</dt><dd>{product.brand}</dd></div>}
+          {product.shade && <div><dt>Tono</dt><dd>{product.shade}</dd></div>}
+          <div><dt>Categoría</dt><dd>{product.category}</dd></div>
         </dl>
-        {product.stock > 0 && <div className="detail-quantity"><span>Cantidad</span><div><button aria-label="Reducir cantidad" disabled={selected <= 1 || available === 0} onClick={() => setQuantity(selected - 1)}><Minus size={16}/></button><output aria-label="Cantidad seleccionada">{selected}</output><button aria-label="Aumentar cantidad" disabled={selected >= available} onClick={() => setQuantity(selected + 1)}><Plus size={16}/></button></div></div>}
-        {cartQuantity > 0 && <p className="detail-cart-count">Ya tienes {cartQuantity} {cartQuantity === 1 ? 'unidad' : 'unidades'} en tu carrito.</p>}
-        <button className="primary detail-add" disabled={available === 0} onClick={() => onAdd(selected)}><ShoppingBag size={18}/>{product.stock === 0 ? 'Sin stock' : available === 0 ? 'Máximo disponible en el carrito' : 'Agregar al carrito'}</button>
-        <button className="detail-secondary" onClick={event => onOpenCart(event.currentTarget)}>Ver carrito</button>
+        <div className="detail-actions">
+          {cartQuantity > 0 && <p className="detail-cart-count" role="status">Ya tienes {cartQuantity} {cartQuantity === 1 ? 'unidad' : 'unidades'} en tu carrito.</p>}
+          <div className="detail-buy-row">
+            {product.stock > 0 && <div className="detail-quantity"><span>Cantidad</span><div><button aria-label="Reducir cantidad" disabled={selected <= 1 || available === 0} onClick={() => setQuantity(selected - 1)}><Minus size={16}/></button><output aria-label="Cantidad seleccionada">{selected}</output><button aria-label="Aumentar cantidad" disabled={selected >= available} onClick={() => setQuantity(selected + 1)}><Plus size={16}/></button></div></div>}
+            <button className="primary detail-add" disabled={available === 0} onClick={() => onAdd(selected)}><ShoppingBag size={18}/>{product.stock === 0 ? 'Sin stock' : available === 0 ? 'Máximo disponible en el carrito' : 'Agregar al carrito'}</button>
+          </div>
+          <button className="detail-secondary detail-view-cart" onClick={event => onOpenCart(event.currentTarget)}>Ver carrito <ArrowRight size={16}/></button>
+        </div>
       </div>
     </section>
-    <RevealOnScroll as="section" className="detail-description" aria-labelledby="product-description-title"><h2 id="product-description-title">Descripción del producto</h2><div className="detail-description-content">{(product.description?.trim() || 'La descripción de este producto estará disponible pronto.').split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}<a className="detail-question" href={whatsappUrl(`Hola, Bloomi Bunny. Quisiera más información sobre ${product.name}${product.shade ? `, ${product.shade}` : ''}${product.presentation ? ` (${product.presentation})` : ''}.`)} target="_blank" rel="noopener noreferrer">¿Tienes dudas sobre este producto? Escríbenos →</a></div></RevealOnScroll>
+    <RevealOnScroll as="section" className="detail-description" aria-labelledby="product-description-title"><h2 id="product-description-title">Descripción del producto</h2><div className="detail-description-content">{(product.description?.trim() || 'La descripción de este producto estará disponible pronto.').split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}<a className="detail-question" href={whatsappUrl(`Hola, Bloomi Bunny. Quisiera más información sobre ${product.name}${product.shade ? `, ${product.shade}` : ''}${product.presentation ? ` (${product.presentation})` : ''}.`)} target="_blank" rel="noopener noreferrer"><MessageCircle size={20} aria-hidden="true"/><span>¿Tienes dudas sobre este producto? <strong>Escríbenos</strong></span><ArrowRight size={16} aria-hidden="true"/></a></div></RevealOnScroll>
     {recommendations}
   </main>;
 }
